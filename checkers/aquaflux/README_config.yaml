@@ -1,0 +1,8 @@
+tasks:
+  - name: aquaflux
+    checker: aquaflux/checker
+    checker_timeout: 65
+    puts: 1
+    gets: 1
+    places: 1
+    checker_type: pfr

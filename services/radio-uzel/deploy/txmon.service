@@ -1,0 +1,12 @@
+[Unit]
+Description=Radio transmitter telemetry module (txmon)
+After=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/sbin/modprobe txmon
+ExecStartPost=/bin/sh -c 'for i in 1 2 3 4 5; do [ -e /dev/txmon ] && exit 0; sleep 1; done; exit 1'
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+runtime-data
+runtime-support-spool
+*.sqlite3
+*.pem
+ui/node_modules
+ui/dist
+firmware
+**/.git

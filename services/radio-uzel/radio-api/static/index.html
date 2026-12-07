@@ -1,0 +1,863 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>РАДИОУЗЕЛ — ПУЛЬТ ОПЕРАТОРА</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="generator" content="Notepad">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==">
+<style>
+body{background:#C0C0C0;font-family:"Times New Roman",serif;margin:0;padding:10px}
+.panel{background:#C0C0C0;border:2px outset #C0C0C0;padding:8px;margin-bottom:10px}
+.dark{background:#001100;color:#00FF00;font-family:"Courier New",monospace;padding:10px;border:2px inset #C0C0C0;font-size:13px}
+.dark A{color:#00FF00;text-decoration:underline}
+.dark A:visited{color:#00CC00}
+.hdr{background:#000080;color:#FFFF00;font-family:"Courier New",monospace;font-weight:bold;padding:4px 8px;font-size:14px;border:1px solid #000040}
+.sub{background:#808080;color:#000000;font-family:"Arial",sans-serif;font-size:11px;padding:3px 8px;font-weight:bold}
+.btn{background:#C0C0C0;border:2px outset #FFFFFF;font-family:"Arial",sans-serif;font-size:12px;padding:3px 12px;cursor:hand}
+.btn:active{border:2px inset #FFFFFF}
+.inp{border:2px inset #C0C0C0;font-family:"Courier New",monospace;font-size:13px;background:#FFFFFF}
+.tab TD{padding:2px 8px;border:1px solid #808080;font-size:12px;font-family:"Arial",sans-serif}
+.tab TH{padding:3px 8px;border:1px solid #808080;background:#808080;color:#FFFFFF;font-size:12px}
+.lbl{font-family:"Arial",sans-serif;font-size:12px;font-weight:bold}
+.blink{animation:none;text-decoration:blink}
+.counter{font-family:"Courier New",monospace;font-size:11px;background:#000;color:#0F0;padding:2px 6px;border:1px solid #808080}
+.status-ok{color:#00CC00;font-weight:bold}
+.status-bad{color:#FF0000;font-weight:bold}
+HR{color:#808080}
+TABLE.layout{width:100%;border-collapse:collapse}
+TD.nav{width:180px;vertical-align:top;padding-right:10px}
+TD.main{vertical-align:top}
+</style>
+</head>
+
+<body bgcolor="#C0C0C0">
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td class="hdr" colspan="2">
+<font face="Wingdings" size="4" color="#00FF00">&#60;</font> &#9679; РАДИОУЗЕЛ &mdash; АВТОМАТИЗИРОВАННАЯ СИСТЕМА УПРАВЛЕНИЯ ВЕЩАНИЕМ &#9679;
+</td>
+</tr>
+<tr>
+<td class="sub" colspan="2">
+<marquee scrollamount="3" behavior="scroll" direction="left">
+Добро пожаловать на пульт оператора радиотрансляционного узла! Частота 101.7 МГц &bull; Мощность 850 Вт &bull; Позывные: RD-114-RT &bull; Система работает в тестовом режиме
+</marquee>
+</td>
+</tr>
+</table>
+
+<br>
+
+<table class="layout" cellpadding="0" cellspacing="0" border="0">
+<tr>
+
+<td class="nav">
+<div class="panel">
+<div class="hdr" style="font-size:12px;padding:3px 6px">ГЛАВНОЕ МЕНЮ</div>
+<br>
+<a href="#" onclick="showTab('main');return false">:: Главная</a><br>
+<a href="#" onclick="showTab('reg');return false">:: Регистрация</a><br>
+<a href="#" onclick="showTab('req');return false">:: Заявки</a><br>
+<a href="#" onclick="showTab('inbox');return false">:: Стол заказов</a><br>
+<a href="#" onclick="showTab('sched');return false">:: Программа</a><br>
+<a href="#" onclick="showTab('air');return false">:: Эфир</a><br>
+<a href="#" onclick="showTab('ident');return false">:: Позывные</a><br>
+<a href="#" onclick="showTab('station');return false">:: Станция</a><br>
+<a href="#" onclick="showTab('stats');return false">:: Телеметрия</a><br>
+<a href="#" onclick="showTab('secret');return false">:: Директивы</a><br>
+<hr>
+<font size="1" color="#808080" face="Arial">
+Лучше всего смотреть в<br>
+Internet Explorer 5.0+<br>
+или Netscape 4.0+<br>
+при разрешении 800x600
+</font>
+<br><br>
+<span class="counter" id="user-count">--</span>
+<font size="1" face="Arial"> корреспондентов</font>
+<br><br>
+<div id="user-status">
+<font size="2" face="Arial" color="#808080">Гость</font>
+</div>
+<div id="user-actions" style="display:none">
+<input type="button" value="Выйти" class="btn" onclick="doLogout()" style="font-size:10px">
+</div>
+</div>
+
+<div class="panel" style="margin-top:10px">
+<div class="hdr" style="font-size:12px;padding:3px 6px">СОСТОЯНИЕ</div>
+<div class="dark" style="margin-top:5px;font-size:11px" id="mini-status">
+Проверка связи...
+</div>
+</div>
+</td>
+
+<td class="main">
+
+<div id="tab-main" class="panel">
+<div class="hdr">ГЛАВНАЯ</div>
+<br>
+<table width="100%" border="0" cellpadding="5">
+<tr>
+<td width="50%" valign="top">
+<font face="Times New Roman" size="3">
+<b>Радиотрансляционный узел</b><br>
+<font size="2">
+Система автоматизированного управления вещанием провинциального радиотрансляционного узла.
+Позволяет принимать заявки от граждан, управлять программой передач
+и контролировать состояние передатчика.
+<br><br>
+Для работы с системой необходимо <a href="#" onclick="showTab('reg');return false">зарегистрироваться</a>.
+</font>
+</font>
+</td>
+<td width="50%" valign="top">
+<div class="dark" style="font-size:11px">
+<b>&#9679; СОСТОЯНИЕ УЗЛА</b><br>
+&gt; Частота: <span id="m-freq">101.7 МГц</span><br>
+&gt; Мощность: <span id="m-pwr">850 Вт</span><br>
+&gt; КСВ: <span id="m-swr">1.2</span><br>
+&gt; Температ: <span id="m-tmp">42&deg;C</span><br>
+&gt; Время: <span id="m-uptime">--:--</span><br>
+&gt; Ядро: <span id="m-core" class="status-ok">ONLINE</span><br>
+&gt; Канцелярия: <span id="m-db" class="status-ok">ONLINE</span><br>
+</div>
+</td>
+</tr>
+</table>
+<br>
+<font size="1" face="Arial" color="#808080">
+Copyright &copy; 1998-2003 Радиотрансляционный узел. Все права защищены.<br>
+HTML 4.01 Transitional &bull; Оптимизировано для модема 33.6k
+</font>
+</div>
+
+<div id="tab-reg" class="panel" style="display:none">
+<div class="hdr">РЕГИСТРАЦИЯ КОРРЕСПОНДЕНТА</div>
+<br>
+<form name="f-reg" onsubmit="doRegister();return false">
+<table border="0" cellpadding="4">
+<tr><td class="lbl">Логин:</td><td><input type="text" name="login" class="inp" size="20" maxlength="32"></td></tr>
+<tr><td class="lbl">ПИН:</td><td><input type="password" name="pin" class="inp" size="20" maxlength="64"></td></tr>
+<tr><td class="lbl">Телефон:</td><td><input type="text" name="phone" class="inp" size="20" maxlength="32"></td></tr>
+<tr><td></td><td><input type="submit" value="Зарегистрироваться" class="btn"></td></tr>
+</table>
+</form>
+<div id="reg-result" class="dark" style="margin-top:10px;display:none"></div>
+</div>
+
+
+<div id="tab-req" class="panel" style="display:none">
+<div class="hdr">ПОДАЧА ЗАЯВКИ</div>
+<br>
+<form name="f-req" onsubmit="doMessage();return false">
+<table border="0" cellpadding="4">
+<tr><td class="lbl">Титул:</td><td><input type="text" name="title" class="inp" size="40" maxlength="255"></td></tr>
+<tr><td class="lbl" valign="top">Аудио:</td><td>
+<input type="button" value="&#9679; Запись" class="btn" onclick="toggleRecord()" id="rec-btn">
+<input type="button" value="Файл..." class="btn" onclick="document.getElementById('audio-file').click()">
+<input type="file" id="audio-file" accept="audio/*" style="display:none" onchange="loadAudioFile(this)">
+<br><span id="rec-status" style="font-size:11px;color:#808080">Не записано</span>
+<textarea name="audio" class="inp" rows="2" cols="40" style="display:none"></textarea>
+</td></tr><tr><td class="lbl">Гриф:</td><td><select name="classification" class="inp"><option value="internal">Для служебного пользования</option><option value="secret">Секретно</option><option value="top_secret">Совершенно секретно</option></select></td></tr>
+<tr><td class="lbl">Ящик:</td><td><input type="text" name="box" class="inp" size="20" value="general"></td></tr>
+<tr><td></td><td><input type="submit" value="Отправить" class="btn"> <input type="button" value="Мои заявки" class="btn" onclick="loadMyMessages()"></td></tr>
+</table>
+</form>
+<div id="req-result" class="dark" style="margin-top:10px;display:none"></div>
+<div id="my-messages" style="margin-top:10px"></div>
+</div>
+
+<div id="tab-inbox" class="panel" style="display:none">
+<div class="hdr">СТОЛ ЗАКАЗОВ (INBOX)</div>
+<br>
+<form onsubmit="loadInbox();return false">
+<table border="0" cellpadding="4">
+<tr>
+<td class="lbl">Ящик:</td>
+<td><input type="text" name="ibox" id="ibox" class="inp" size="30" value="general"></td>
+<td><input type="submit" value="Показать" class="btn"></td>
+</tr>
+</table>
+</form>
+<div id="inbox-result" style="margin-top:10px"></div>
+</div>
+
+<div id="tab-sched" class="panel" style="display:none">
+<div class="hdr">ПРОГРАММА ПЕРЕДАЧ</div>
+<br>
+<div id="sched-data" class="dark">Загрузка...</div>
+</div>
+
+<div id="tab-air" class="panel" style="display:none">
+<div class="hdr">ЭФИР</div>
+<br>
+<form onsubmit="doAir();return false">
+<table border="0" cellpadding="4">
+<tr><td class="lbl">Титул:</td><td><input type="text" name="airtitle" class="inp" size="32" maxlength="255"></td></tr>
+<tr><td class="lbl" valign="top">Аудио:</td><td>
+<input type="button" value="Файл..." class="btn" onclick="document.getElementById('air-file').click()">
+<input type="file" id="air-file" accept="audio/wav,audio/x-wav,audio/wave" style="display:none" onchange="loadAirFile(this)">
+<br><span id="air-status" style="font-size:11px;color:#808080">Не выбрано</span>
+</td></tr>
+<tr><td></td><td><input type="submit" value="В эфир" class="btn"></td></tr>
+</table>
+</form>
+<div id="air-result" class="dark" style="margin-top:10px;display:none"></div>
+<br>
+<input type="button" value="Текущий трек" class="btn" onclick="loadAir()">
+<div id="air-current" class="dark" style="margin-top:5px;display:none"></div>
+</div>
+
+<div id="tab-ident" class="panel" style="display:none">
+<div class="hdr">ПОЗЫВНЫЕ ПЕРЕДАТЧИКА</div>
+<br>
+<form onsubmit="doIdent();return false">
+<table border="0" cellpadding="4">
+<tr>
+<td class="lbl">Идент:</td>
+<td><input type="text" name="ident" class="inp" size="40" maxlength="128"></td>
+<td><input type="submit" value="Установить" class="btn"></td>
+</tr>
+</table>
+</form>
+<div id="ident-result" class="dark" style="margin-top:10px;display:none"></div>
+<br>
+<input type="button" value="Текущие позывные" class="btn" onclick="loadIdent()">
+<div id="ident-current" class="dark" style="margin-top:5px;display:none"></div>
+</div>
+
+<div id="tab-station" class="panel" style="display:none">
+<div class="hdr">РЕЕСТР СТАНЦИЙ</div>
+<br>
+<form onsubmit="doStation();return false">
+<table border="0" cellpadding="4">
+<tr>
+<td class="lbl">Имя:</td>
+<td><input type="text" name="station" class="inp" size="16" maxlength="16"></td>
+</tr>
+<tr>
+<td class="lbl">Идент:</td>
+<td><input type="text" name="stationident" class="inp" size="40" maxlength="128"></td>
+</tr>
+<tr><td></td><td><input type="submit" value="Сохранить" class="btn"></td></tr>
+</tr>
+</table>
+</form>
+<div id="station-result" class="dark" style="margin-top:10px;display:none"></div>
+<br>
+<input type="button" value="Список" class="btn" onclick="loadStations()">
+<input type="button" value="Телеметрия" class="btn" onclick="loadStationTelemetry()">
+<div id="station-list" class="dark" style="margin-top:5px;display:none"></div>
+<div id="station-telemetry" class="dark" style="margin-top:5px;display:none"></div>
+</div>
+
+<div id="tab-stats" class="panel" style="display:none">
+<div class="hdr">ТЕЛЕМЕТРИЯ ПЕРЕДАТЧИКА</div>
+<br>
+<div id="stats-data" class="dark">Нажмите кнопку для обновления...</div>
+<br>
+<input type="button" value="Обновить" class="btn" onclick="loadStats()">
+</div>
+
+<div id="tab-secret" class="panel" style="display:none">
+<div class="hdr">ДИРЕКТИВЫ РЕДАКЦИИ</div>
+<br>
+<form onsubmit="doDirective();return false">
+<table border="0" cellpadding="4">
+<tr><td class="lbl" valign="top">Содержание:</td><td><textarea name="note" class="inp" rows="4" cols="40"></textarea></td></tr>
+<tr><td class="lbl">Транскрипт:</td><td><input type="text" name="transcript" class="inp" size="32" maxlength="255"></td></tr>
+<tr><td class="lbl">Ключевые слова:</td><td><input type="text" name="keywords" class="inp" size="32" maxlength="256"></td></tr>
+<tr><td class="lbl">Гриф:</td><td><select name="classification" class="inp"><option value="internal">Для служебного пользования</option><option value="secret">Секретно</option><option value="top_secret">Совершенно секретно</option></select></td></tr>
+<tr><td></td><td><input type="submit" value="Издать директиву" class="btn"></td></tr>
+</table>
+</form>
+<div id="directive-result" class="dark" style="margin-top:10px;display:none"></div>
+<br>
+<form onsubmit="loadDirective();return false">
+<table border="0" cellpadding="4">
+<tr><td class="lbl">Номер:</td><td><input type="text" name="sid" class="inp" size="10"></td></tr>
+<tr><td></td><td><input type="submit" value="Ознакомиться" class="btn"></td></tr>
+</table>
+</form>
+<div id="directive-loaded" class="dark" style="margin-top:10px;display:none"></div>
+<br>
+<form onsubmit="searchDirectives();return false">
+<table border="0" cellpadding="4">
+<tr><td class="lbl">Поиск:</td><td><input type="text" name="q" class="inp" size="32" maxlength="256"></td><td><input type="submit" value="Найти" class="btn"></td></tr>
+</table>
+</form>
+<div id="directive-search" class="dark" style="margin-top:5px;display:none"></div>
+</div>
+
+</td>
+</tr>
+</table>
+
+<hr>
+<center>
+<font size="1" face="Arial" color="#808080">
+[ <a href="#" onclick="showTab('main');return false">Главная</a> |
+<a href="#" onclick="showTab('reg');return false">Регистрация</a> |
+<a href="#" onclick="showTab('req');return false">Заявки</a> |
+<a href="#" onclick="showTab('sched');return false">Программа</a> |
+<a href="#" onclick="showTab('stats');return false">Телеметрия</a> ]
+<br>
+РАДИОУЗЕЛ &copy; 1998-2003 &bull; CGI/1.1 &bull; HTML 4.01
+</font>
+</center>
+
+<script>
+var auth = "";
+
+function XHR() {
+  var x;
+  try { x = new XMLHttpRequest(); }
+  catch(e) { x = new ActiveXObject("Microsoft.XMLHTTP"); }
+  return x;
+}
+
+function api(method, path, body) {
+  var x = XHR();
+  x.open(method, path, false);
+  if (auth) x.setRequestHeader("Authorization", "Basic " + btoa(auth));
+  if (body) {
+    x.setRequestHeader("Content-Type", "application/json");
+    x.send(JSON.stringify(body));
+  } else {
+    x.send();
+  }
+  return x;
+}
+
+function showTab(name) {
+  var tabs = ["main","reg","req","inbox","sched","air","ident","station","stats","secret"];
+  for (var i = 0; i < tabs.length; i++) {
+    var el = document.getElementById("tab-" + tabs[i]);
+    if (el) el.style.display = (tabs[i] == name) ? "block" : "none";
+  }
+}
+
+function doRegister() {
+  var f = document.forms["f-reg"];
+  var login = f.login.value;
+  var pin = f.pin.value;
+  if (!login || !pin) { alert("Заполните все поля!"); return; }
+  var phone = f.phone.value;
+  var r = api("POST", "/api/register", {login: login, pin: pin, phone: phone});
+  var el = document.getElementById("reg-result");
+  el.style.display = "block";
+  if (r.status == 201) {
+    auth = login + ":" + pin;
+    el.innerHTML = "<span class='status-ok'>&#9679; Регистрация успешна!</span><br>Логин: " + login + "<br>ПИН: сохранён";
+  } else {
+    el.innerHTML = "<span class='status-bad'>&#9679; Ошибка: " + r.status + "</span><br>" + r.responseText.substring(0, 200);
+  }
+}
+
+function doMessage() {
+  var f = document.forms["f-req"];
+  if (!auth) { alert("Сначала зарегистрируйтесь!"); showTab('reg'); return; }
+  var title = f.title.value;
+  var audio = f.audio.value;
+  var box = f.box.value || "general";
+  var transcript = f.transcript ? f.transcript.value : "";
+  if (!title) { alert("Введите титул!"); return; }
+  var data = {title: title, transcript: transcript, audio_b64: audio || "QUJD"};
+  if (box) data.box = box;
+  var r = api("POST", "/api/messages", data);
+  var el = document.getElementById("req-result");
+  el.style.display = "block";
+  if (r.status == 201) {
+    var resp = JSON.parse(r.responseText);
+    el.innerHTML = "<span class='status-ok'>&#9679; Заявка принята! ID: " + resp.id + "</span>";
+  } else {
+    el.innerHTML = "<span class='status-bad'>&#9679; Ошибка: " + r.status + "</span><br>" + r.responseText.substring(0, 200);
+  }
+}
+
+function loadMyMessages() {
+  if (!auth) { alert("Сначала зарегистрируйтесь!"); return; }
+  var el = document.getElementById("my-messages");
+  el.innerHTML = "<i>Загрузка...</i>";
+  var x = XHR();
+  x.open("GET", "/api/inbox?box=" + encodeURIComponent(document.forms["f-req"].box.value), false);
+  x.setRequestHeader("Authorization", "Basic " + btoa(auth));
+  x.send();
+  if (x.status == 200) {
+    var items = JSON.parse(x.responseText).items;
+    var html = "<table class='tab' width='100%'><tr><th>ID</th><th>Титул</th><th>Размер</th></tr>";
+    for (var i = 0; i < items.length; i++) {
+      html += "<tr><td>" + items[i].id + "</td><td>" + items[i].title + "</td><td>" + items[i].size + "</td></tr>";
+    }
+    html += "</table>";
+    el.innerHTML = html;
+  } else {
+    el.innerHTML = "<span class='status-bad'>Ошибка " + x.status + "</span>";
+  }
+}
+
+function loadInbox() {
+  var box = document.getElementById("ibox").value;
+  var el = document.getElementById("inbox-result");
+  el.innerHTML = "<i>Загрузка...</i>";
+  var x = XHR();
+  x.open("GET", "/api/inbox?box=" + encodeURIComponent(box), false);
+  if (auth) x.setRequestHeader("Authorization", "Basic " + btoa(auth));
+  x.send();
+  if (x.status == 200) {
+    var items = JSON.parse(x.responseText).items;
+    var html = "<table class='tab' width='100%'><tr><th>ID</th><th>Титул</th><th>Размер</th></tr>";
+    for (var i = 0; i < items.length; i++) {
+      html += "<tr><td>" + items[i].id + "</td><td>" + items[i].title + "</td><td>" + items[i].size + "</td></tr>";
+    }
+    html += "</table>";
+    el.innerHTML = html;
+  } else {
+    el.innerHTML = "<span class='status-bad'>Ошибка " + x.status + "</span>";
+  }
+}
+
+function loadSched() {
+  var el = document.getElementById("sched-data");
+  var x = XHR();
+  x.open("GET", "/api/schedule", false);
+  if (auth) x.setRequestHeader("Authorization", "Basic " + btoa(auth));
+  x.send();
+  if (x.status == 200) {
+    var items = JSON.parse(x.responseText).items;
+    var html = "";
+    for (var i = 0; i < items.length; i++) {
+      html += "&gt; " + items[i].title + " (" + items[i].id + ")<br>";
+    }
+    if (!html) html = "&gt; Программа пуста";
+    el.innerHTML = html;
+  } else {
+    el.innerHTML = "&gt; <span class='status-bad'>Ошибка</span>";
+  }
+}
+
+var airAudioB64 = "";
+
+function loadAirFile(input) {
+  if (!input.files || !input.files[0]) return;
+  var file = input.files[0];
+  if (file.size > 6 * 1024 * 1024) {
+    alert("Файл больше 6 МБ");
+    input.value = "";
+    return;
+  }
+  var name = file.name.toLowerCase();
+  if (name.indexOf(".wav") == -1) {
+    alert("Нужен WAV");
+    input.value = "";
+    return;
+  }
+  var reader = new FileReader();
+  reader.onloadend = function() {
+    var result = reader.result;
+    var comma = result.indexOf(",");
+    airAudioB64 = result.substring(comma + 1);
+    document.getElementById("air-status").innerHTML = "&#9679; " + file.name + " (" + Math.round(file.size / 1024) + " КБ)";
+  };
+  reader.readAsDataURL(file);
+}
+
+function doAir() {
+  if (!auth) { alert("Сначала зарегистрируйтесь!"); showTab('reg'); return; }
+  var title = "";
+  for (var i = 0; i < document.forms.length; i++) {
+    if (document.forms[i].airtitle) { title = document.forms[i].airtitle.value; break; }
+  }
+  if (!title) { alert("Введите титул!"); return; }
+  if (!airAudioB64) { alert("Выберите WAV!"); return; }
+  var r = api("POST", "/api/air", {title: title, audio_b64: airAudioB64});
+  var el = document.getElementById("air-result");
+  el.style.display = "block";
+  if (r.status == 200) {
+    var d = JSON.parse(r.responseText);
+    el.innerHTML = "<span class='status-ok'>&#9679; В эфире: " + d.title + "</span>";
+  } else {
+    el.innerHTML = "<span class='status-bad'>&#9679; Ошибка: " + r.status + "</span><br>" + r.responseText.substring(0, 200);
+  }
+}
+
+function loadAir() {
+  if (!auth) { alert("Сначала зарегистрируйтесь!"); return; }
+  var r = api("GET", "/api/air");
+  var el = document.getElementById("air-current");
+  el.style.display = "block";
+  if (r.status == 200) {
+    var d = JSON.parse(r.responseText);
+    el.innerHTML = "&gt; Трек: " + d.title + "<br>&gt; Размер: " + d.size + " байт";
+  } else {
+    el.innerHTML = "&gt; <span class='status-bad'>Ошибка: " + r.status + "</span>";
+  }
+}
+
+function doIdent() {
+  if (!auth) { alert("Сначала зарегистрируйтесь!"); return; }
+  var f = document.forms[document.forms.length - 1];
+  var val = "";
+  for (var i = 0; i < document.forms.length; i++) {
+    if (document.forms[i].ident) { val = document.forms[i].ident.value; break; }
+  }
+  if (!val) { alert("Введите идент!"); return; }
+  var x = XHR();
+  x.open("POST", "/api/ident", false);
+  x.setRequestHeader("Authorization", "Basic " + btoa(auth));
+  x.send(val);
+  var el = document.getElementById("ident-result");
+  el.style.display = "block";
+  if (x.status == 200) {
+    el.innerHTML = "<span class='status-ok'>&#9679; Позывные установлены</span>";
+  } else {
+    el.innerHTML = "<span class='status-bad'>&#9679; Ошибка: " + x.status + "</span>";
+  }
+}
+
+function doStation() {
+  if (!auth) { alert("Сначала зарегистрируйтесь!"); showTab('reg'); return; }
+  var val = "";
+  var ident = "";
+  for (var i = 0; i < document.forms.length; i++) {
+    if (document.forms[i].station) {
+      val = document.forms[i].station.value;
+      ident = document.forms[i].stationident.value;
+      break;
+    }
+  }
+  if (!val || !ident) { alert("Заполните имя и идент!"); return; }
+  var x = XHR();
+  x.open("POST", "/api/station", false);
+  x.setRequestHeader("Authorization", "Basic " + btoa(auth));
+  x.setRequestHeader("Content-Type", "application/json");
+  x.send(JSON.stringify({name: val, ident: ident}));
+  var el = document.getElementById("station-result");
+  el.style.display = "block";
+  if (x.status == 201) {
+    el.innerHTML = "<span class='status-ok'>&#9679; Станция сохранена</span>";
+  } else {
+    el.innerHTML = "<span class='status-bad'>&#9679; Ошибка: " + x.status + "</span>";
+  }
+}
+
+function loadStations() {
+  if (!auth) { alert("Сначала зарегистрируйтесь!"); showTab('reg'); return; }
+  var r = api("GET", "/api/stations");
+  var el = document.getElementById("station-list");
+  el.style.display = "block";
+  if (r.status == 200) {
+    var d = JSON.parse(r.responseText);
+    var html = "";
+    for (var i = 0; i < d.items.length; i++) {
+      html += "&gt; " + d.items[i] + "<br>";
+    }
+    if (!html) html = "&gt; Реестр пуст";
+    el.innerHTML = html;
+  } else {
+    el.innerHTML = "&gt; <span class='status-bad'>Ошибка</span>";
+  }
+}
+
+function loadStationTelemetry() {
+  if (!auth) { alert("Сначала зарегистрируйтесь!"); showTab('reg'); return; }
+  var name = "";
+  for (var i = 0; i < document.forms.length; i++) {
+    if (document.forms[i].station) { name = document.forms[i].station.value; break; }
+  }
+  if (!name) { alert("Введите имя станции!"); return; }
+  var body = {profile: "0123456789abcdef0123456789abcdef", block: 0};
+  var r = api("POST", "/api/station/" + encodeURIComponent(name) + "/tune", body);
+  var el = document.getElementById("station-telemetry");
+  el.style.display = "block";
+  if (r.status == 200) {
+    var d = JSON.parse(r.responseText);
+    el.innerHTML = "&gt; Телеметрия: " + d.telemetry_b64;
+  } else {
+    el.innerHTML = "&gt; <span class='status-bad'>Ошибка: " + r.status + "</span>";
+  }
+}
+
+function loadIdent() {
+  var x = XHR();
+  x.open("GET", "/api/ident", false);
+  if (auth) x.setRequestHeader("Authorization", "Basic " + btoa(auth));
+  x.send();
+  var el = document.getElementById("ident-current");
+  el.style.display = "block";
+  if (x.status == 200) {
+    var d = JSON.parse(x.responseText);
+    el.innerHTML = "&gt; Позывные: " + d.onair + " (длина: " + d.ident_len + ")";
+  } else {
+    el.innerHTML = "&gt; Ошибка";
+  }
+}
+
+function loadStats() {
+  var x = XHR();
+  x.open("GET", "/api/stats", false);
+  if (auth) x.setRequestHeader("Authorization", "Basic " + btoa(auth));
+  x.send();
+  var el = document.getElementById("stats-data");
+  if (x.status == 200) {
+    var d = JSON.parse(x.responseText);
+    el.innerHTML = "&gt; Состояние: " + d.state + "<br>" +
+      "&gt; Частота: " + d.freq_khz + " кГц<br>" +
+      "&gt; Мощность: " + d.power_w + " Вт<br>" +
+      "&gt; КСВ: " + d.swr + "<br>" +
+      "&gt; Температура: " + d.temp_c + "&deg;C<br>" +
+      "&gt; Аптайм: " + Math.floor(d.uptime_ms / 1000) + " сек<br>" +
+      "&gt; Сигнатура: " + d.pad_hex;
+  } else {
+    el.innerHTML = "&gt; <span class='status-bad'>Ошибка</span>";
+  }
+}
+
+function doDirective() {
+  if (!auth) { alert("Сначала зарегистрируйтесь!"); return; }
+  var note = "";
+  var keywords = "";
+  for (var i = 0; i < document.forms.length; i++) {
+    if (document.forms[i].note) { note = document.forms[i].note.value; break; }
+  }
+  for (var i = 0; i < document.forms.length; i++) {
+    if (document.forms[i].keywords) { keywords = document.forms[i].keywords.value; break; }
+  }
+  if (!note) { alert("Введите записку!"); return; }
+  if (!keywords) { alert("Введите ключевые слова!"); return; }
+  var r = api("POST", "/api/directives", {content: note, keywords: keywords, classification: document.forms[i].classification ? document.forms[i].classification.value : "internal"});
+  var el = document.getElementById("directive-result");
+  el.style.display = "block";
+  if (r.status == 201) {
+    var resp = JSON.parse(r.responseText);
+    el.innerHTML = "<span class='status-ok'>&#9679; Сохранено! ID: " + resp.id + "</span>";
+  } else {
+    el.innerHTML = "<span class='status-bad'>&#9679; Ошибка: " + r.status + "</span>";
+  }
+}
+
+function loadDirective() {
+  if (!auth) { alert("Сначала зарегистрируйтесь!"); return; }
+  var sid = "";
+  for (var i = 0; i < document.forms.length; i++) {
+    if (document.forms[i].sid) { sid = document.forms[i].sid.value; break; }
+  }
+  if (!sid) { alert("Введите ID!"); return; }
+  var r = api("GET", "/api/directives/" + sid);
+  var el = document.getElementById("directive-loaded");
+  el.style.display = "block";
+  if (r.status == 200) {
+    var d = JSON.parse(r.responseText);
+    el.innerHTML = "&gt; Директива: " + d.content;
+  } else {
+    el.innerHTML = "&gt; <span class='status-bad'>Ошибка: " + r.status + "</span>";
+  }
+}
+
+function searchDirectives() {
+  if (!auth) { alert("Сначала зарегистрируйтесь!"); return; }
+  var q = "";
+  for (var i = 0; i < document.forms.length; i++) {
+    if (document.forms[i].q) { q = document.forms[i].q.value; break; }
+  }
+  if (!q) { alert("Введите запрос!"); return; }
+  var r = api("GET", "/api/directives/search?q=" + encodeURIComponent(q));
+  var el = document.getElementById("directive-search");
+  el.style.display = "block";
+  if (r.status == 200) {
+    var d = JSON.parse(r.responseText);
+    var html = "";
+    for (var i = 0; i < d.items.length; i++) {
+      html += "&gt; #" + d.items[i].id + ": " + d.items[i].note_b64.substring(0, 32) + "...<br>";
+    }
+    el.innerHTML = html || "&gt; Архив пуст";
+  } else {
+    el.innerHTML = "&gt; <span class='status-bad'>Ошибка: " + r.status + "</span>";
+  }
+}
+
+function setCookie(name, value) {
+    document.cookie = name + "=" + value + "; path=/";
+}
+function getCookie(name) {
+    var cookies = document.cookie.split(';');
+    for (var i = 0; i < cookies.length; i++) {
+        var c = cookies[i];
+        while (c.charAt(0) == ' ') c = c.substring(1);
+        if (c.indexOf(name + "=") == 0) return c.substring(name.length + 1);
+    }
+    return "";
+}
+function delCookie(name) {
+    document.cookie = name + "=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+}
+
+function updateUI() {
+    var us = document.getElementById("user-status");
+    var ua = document.getElementById("user-actions");
+    if (auth) {
+        var login = auth.split(":")[0];
+        us.innerHTML = "<font size='2' face='Arial' color='#000080'><b>" + login + "</b></font>";
+        ua.style.display = "inline";
+    } else {
+        us.innerHTML = "<font size='2' face='Arial' color='#808080'>Гость</font>";
+        ua.style.display = "none";
+    }
+}
+
+function doLogout() {
+    auth = "";
+    delCookie("radio_auth");
+    updateUI();
+    showTab('main');
+}
+
+function doRegister() {
+    var f = document.forms["f-reg"];
+    var login = f.login.value;
+    var pin = f.pin.value;
+    var phone = f.phone.value;
+    if (!login || !pin) { alert("Заполните все поля!"); return; }
+    var x = XHR();
+    x.open("POST", "/api/register", false);
+    x.setRequestHeader("Content-Type", "application/json");
+    x.send(JSON.stringify({login: login, pin: pin, phone: phone}));
+    var el = document.getElementById("reg-result");
+    el.style.display = "block";
+    if (x.status == 201) {
+        auth = login + ":" + pin;
+        setCookie("radio_auth", btoa(auth));
+        el.innerHTML = "<span class='status-ok'>&#9679; Регистрация успешна!</span><br>Логин: " + login + "<br>ПИН: сохранён";
+        updateUI();
+        setTimeout(function(){ showTab('req'); }, 1000);
+    } else if (x.status == 409) {
+        auth = login + ":" + pin;
+        setCookie("radio_auth", btoa(auth));
+        el.innerHTML = "<span class='status-ok'>&#9679; Уже зарегистрирован, вход выполнен</span>";
+        updateUI();
+    } else {
+        el.innerHTML = "<span class='status-bad'>&#9679; Ошибка: " + x.status + "</span>";
+    }
+}
+
+var mediaRecorder = null;
+var audioChunks = [];
+var isRecording = false;
+
+function toggleRecord() {
+    if (isRecording) {
+        stopRecording();
+    } else {
+        startRecording();
+    }
+}
+
+function startRecording() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("Запись не поддерживается.\n\n" +
+              "Требуется: Firefox (любая версия) или Chrome/Edge с HTTPS.\n" +
+              "Через HTTP работает только Firefox на локальной сети.\n" +
+              "Альтернатива: загрузите файл кнопкой \"Файл...\"");
+        return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true })
+        .then(function(stream) {
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+            mediaRecorder.ondataavailable = function(e) { audioChunks.push(e.data); };
+            mediaRecorder.onstop = function() {
+                var blob = new Blob(audioChunks, { type: 'audio/webm' });
+                var reader = new FileReader();
+                reader.onloadend = function() {
+                    var result = reader.result;
+                    var comma = result.indexOf(',');
+                    var base64 = result.substring(comma + 1);
+                    var ta = null;
+                    for (var i = 0; i < document.forms.length; i++) {
+                        if (document.forms[i].audio) { ta = document.forms[i].audio; break; }
+                    }
+                    if (ta) {
+                        ta.value = base64;
+                        document.getElementById("rec-status").innerHTML = "&#9679; Записано (" + Math.round(blob.size / 1024) + " КБ)";
+                    }
+                };
+                reader.readAsDataURL(blob);
+                stream.getTracks().forEach(function(track) { track.stop(); });
+            };
+            mediaRecorder.start();
+            isRecording = true;
+            var btn = document.getElementById("rec-btn");
+            btn.value = "&#9679; Стоп";
+            btn.style.color = "#FF0000";
+            document.getElementById("rec-status").innerHTML = "<span style='color:#FF0000'>&#9679; Идёт запись...</span>";
+        })
+        .catch(function(err) {
+            alert("Ошибка микрофона: " + err.message);
+        });
+}
+
+function stopRecording() {
+    if (mediaRecorder && mediaRecorder.state == "recording") {
+        mediaRecorder.stop();
+    }
+    isRecording = false;
+    var btn = document.getElementById("rec-btn");
+    btn.value = "&#9679; Запись";
+    btn.style.color = "";
+}
+
+function loadAudioFile(input) {
+    if (!input.files || !input.files[0]) return;
+    var file = input.files[0];
+    var reader = new FileReader();
+    reader.onloadend = function() {
+        var result = reader.result;
+        var comma = result.indexOf(',');
+        var base64 = result.substring(comma + 1);
+        var ta = null;
+        for (var i = 0; i < document.forms.length; i++) {
+            if (document.forms[i].audio) { ta = document.forms[i].audio; break; }
+        }
+        if (ta) {
+            ta.value = base64;
+            document.getElementById("rec-status").innerHTML = "&#9679; Файл: " + file.name + " (" + Math.round(file.size / 1024) + " КБ)";
+        }
+    };
+    reader.readAsDataURL(file);
+}
+
+var savedAuth = getCookie("radio_auth");
+if (savedAuth) {
+    try { auth = atob(savedAuth); } catch(e) { auth = ""; }
+}
+
+var hx = XHR();
+hx.open("GET", "/api/health", false);
+hx.send();
+if (hx.status == 200) {
+  document.getElementById("mini-status").innerHTML = "&#9679; СИСТЕМА В НОРМЕ";
+  loadStats();
+  loadSched();
+} else {
+  document.getElementById("mini-status").innerHTML = "&#9679; <span class='status-bad'>НЕТ СВЯЗИ</span>";
+}
+
+function loadUserCount() {
+  var cx = XHR();
+  cx.open("GET", "/api/count", false);
+  cx.send();
+  if (cx.status == 200) {
+    var d = JSON.parse(cx.responseText);
+    var el = document.getElementById("user-count");
+    if (el) el.innerHTML = d.users;
+  }
+}
+loadUserCount();
+
+updateUI();
+</script>
+
+</body>
+</html>

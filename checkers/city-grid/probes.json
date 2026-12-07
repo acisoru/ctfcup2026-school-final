@@ -1,0 +1,1052 @@
+{
+  "1": {
+    "dispatch_mode": "manual dispatch",
+    "forecast_mode": "linear forecast"
+  },
+  "10": {
+    "compute_args": {
+      "sample_minutes": 15,
+      "samples_kw": [
+        30,
+        32,
+        31,
+        34,
+        35,
+        36,
+        35,
+        38
+      ],
+      "sensor_variance": 4,
+      "weather_index": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        1,
+        0
+      ]
+    },
+    "compute_expect": {
+      "anomaly_count": 0,
+      "estimated_kw": 37,
+      "forecast_kw": 38,
+      "mode": "meter_kalman",
+      "residual_rms_milli": 1920,
+      "samples": 8,
+      "sensor_health": "stable"
+    },
+    "compute_kind": "meter_kalman",
+    "dispatch_mode": "kalman dispatch",
+    "forecast_mode": "kalman forecast"
+  },
+  "11": {
+    "compute_args": {
+      "battery_capacity_kwh": 8,
+      "battery_kwh": 4,
+      "battery_power_kw": 4,
+      "demand_kw": [
+        12,
+        16,
+        20,
+        14
+      ],
+      "grid_capacity_kw": 25,
+      "price_cents": [
+        5,
+        10,
+        30,
+        8
+      ],
+      "solar_kw": [
+        2,
+        2,
+        3,
+        1
+      ]
+    },
+    "compute_expect": {
+      "battery_end_kwh": 0,
+      "cost_cents": 688,
+      "evaluated_states": 192,
+      "mode": "interval_tariff",
+      "unserved_kwh": 0
+    },
+    "compute_kind": "interval_tariff",
+    "dispatch_mode": "interval dispatch",
+    "forecast_mode": "interval forecast"
+  },
+  "12": {
+    "compute_args": {
+      "battery_kw": [
+        2,
+        6,
+        5,
+        3
+      ],
+      "demand_kw": [
+        20,
+        12,
+        16,
+        10
+      ],
+      "fault_severity": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "solar_kw": [
+        5,
+        8,
+        6,
+        5
+      ],
+      "tie_capacity_kw": 8
+    },
+    "compute_expect": {
+      "mode": "island_reliability",
+      "reliability_milli": 888,
+      "simd_lanes": 4,
+      "tie_transfer_kw": 17,
+      "total_unserved_kw": 14
+    },
+    "compute_kind": "island_reliability",
+    "dispatch_mode": "island dispatch simd",
+    "forecast_mode": "island forecast"
+  },
+  "13": {
+    "compute_args": {
+      "left_trace": "0000044444444444",
+      "middle_trace": "0044444444444444",
+      "right_trace": "0000000444444444",
+      "sample_us": 1,
+      "velocity_m_per_us": 10,
+      "zone_max_m": 50,
+      "zone_min_m": 30
+    },
+    "compute_expect": {
+      "arrival_samples": [
+        5,
+        2,
+        7
+      ],
+      "credible": true,
+      "fault_m": 40,
+      "mode": "wavefront_locate",
+      "trip": true,
+      "wavelet_energy": 5600
+    },
+    "compute_kind": "wavefront_locate",
+    "dispatch_mode": "relay-twin dispatch",
+    "extra_compute": [
+      {
+        "args": {
+          "current_a": [
+            800,
+            750,
+            700,
+            650
+          ],
+          "fault_bus": 3,
+          "load_kw": [
+            30,
+            20,
+            15,
+            10
+          ],
+          "transient": true
+        },
+        "kind": "relay_coordination",
+        "mode": "relay_coordination"
+      },
+      {
+        "args": {
+          "a0_milli": 200,
+          "a1_milli": -500,
+          "step_milli": 500,
+          "steps": 8
+        },
+        "kind": "controller_stability",
+        "mode": "controller_stability"
+      }
+    ],
+    "forecast_mode": "relay-twin forecast"
+  },
+  "14": {
+    "compute_args": {
+      "fault_current_a": 80,
+      "fault_r_mohm": 30,
+      "fault_x_mohm": 40,
+      "heat_samples_a": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "phase_samples_a": [
+        10,
+        9,
+        5,
+        0,
+        -5,
+        -9,
+        -10,
+        -9,
+        -5,
+        0,
+        5,
+        9,
+        -5,
+        0,
+        5,
+        9,
+        10,
+        9,
+        5,
+        0,
+        -5,
+        -9,
+        -10,
+        -9,
+        -5,
+        -9,
+        -10,
+        -9,
+        -5,
+        0,
+        5,
+        9,
+        10,
+        9,
+        5,
+        0
+      ],
+      "pickup_a": 20,
+      "time_dial": 10,
+      "timestamps_ms": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110
+      ],
+      "zone_radius_mohm": 60
+    },
+    "compute_expect": {
+      "i2t_a2ms": 11000,
+      "mode": "relay diagnostic",
+      "negative_sequence_a": 0,
+      "neutral_a": 0,
+      "positive_sequence_a": 10,
+      "trip_ms": 53,
+      "zone_inside": true
+    },
+    "compute_kind": "relay_diagnostic",
+    "dispatch_mode": "relay dispatch",
+    "extra_compute": [
+      {
+        "args": {
+          "breaker_edges": [
+            2,
+            1
+          ],
+          "edge_from": [
+            0,
+            1,
+            2,
+            1
+          ],
+          "edge_to": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "fault_node": 3,
+          "hospital_node": 4,
+          "node_load_kw": [
+            0,
+            10,
+            10,
+            20,
+            30,
+            0,
+            0,
+            0
+          ],
+          "source_node": 0
+        },
+        "kind": "breaker_isolation",
+        "mode": "breaker isolation"
+      }
+    ],
+    "forecast_mode": "relay forecast"
+  },
+  "15": {
+    "compute_args": {
+      "demand_kw": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "grid_cap_kw": 100,
+      "initial_kwh": 50,
+      "solar_kw": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "tariff": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "compute_expect": {
+      "cost": 610,
+      "final_kwh": 0,
+      "mode": "dispatch_optimize",
+      "states_evaluated": 114
+    },
+    "compute_kind": "dispatch_optimize",
+    "dispatch_mode": "storage optimizer",
+    "extra_compute": [
+      {
+        "args": {
+          "soc_permille": [
+            500,
+            600,
+            700,
+            600,
+            500
+          ]
+        },
+        "kind": "rainflow_analyze",
+        "mode": "rainflow_analyze",
+        "required_objects": []
+      },
+      {
+        "args": {
+          "ambient_c": 25,
+          "current_a": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "kind": "thermal_model",
+        "mode": "thermal_model",
+        "required_objects": []
+      },
+      {
+        "args": {
+          "sample_tenths": 15,
+          "soh_pct": [
+            98,
+            98,
+            98,
+            0
+          ]
+        },
+        "kind": "warranty_curve",
+        "mode": "warranty_curve",
+        "required_objects": []
+      }
+    ],
+    "forecast_mode": "storage forecast"
+  },
+  "16": {
+    "compute_args": {
+      "sweeps": 7
+    },
+    "compute_expect": {
+      "bus_count": 8,
+      "mode": "ac_state",
+      "phase_count": 3
+    },
+    "compute_kind": "ac_state",
+    "dispatch_mode": "observatory dispatch",
+    "extra_compute": [
+      {
+        "args": {},
+        "kind": "relay_policy",
+        "mode": "relay_policy",
+        "required_objects": [
+          "relay"
+        ]
+      },
+      {
+        "args": {},
+        "kind": "thermal_derate",
+        "mode": "thermal_derate",
+        "required_objects": [
+          "thermal"
+        ]
+      },
+      {
+        "args": {},
+        "kind": "tie_restoration",
+        "mode": "tie_restoration",
+        "required_objects": [
+          "restoration"
+        ]
+      },
+      {
+        "args": {},
+        "kind": "pmu_decode",
+        "mode": "pmu_decode",
+        "required_objects": [
+          "pmu"
+        ]
+      }
+    ],
+    "forecast_mode": "observatory forecast"
+  },
+  "17": {
+    "compute_args": {
+      "demand_kw": [
+        24,
+        18,
+        16,
+        12,
+        8
+      ],
+      "grid_cap_kw": 12,
+      "priority": [
+        8,
+        5,
+        4,
+        3,
+        2
+      ],
+      "reserve_kw": 8,
+      "source_kw": [
+        44,
+        20,
+        12
+      ]
+    },
+    "compute_expect": {
+      "grid_kw": 0,
+      "mode": "dispatch_commitment",
+      "plans_evaluated": 32,
+      "served_kw": 78,
+      "shed_kw": 0,
+      "worst_outage_kw": 38
+    },
+    "compute_kind": "dispatch_commitment",
+    "dispatch_mode": "dispatch commitment",
+    "forecast_mode": "commitment forecast"
+  },
+  "18": {
+    "compute_args": {
+      "feeder_capacity_kw": 80,
+      "fundamental_bin": 2,
+      "samples": [
+        0,
+        30,
+        42,
+        30,
+        0,
+        -30,
+        -42,
+        -30,
+        0,
+        30,
+        42,
+        30,
+        0,
+        -30,
+        -42,
+        -30
+      ]
+    },
+    "compute_expect": {
+      "fundamental_power": 114045,
+      "harmonic_power": 3,
+      "mode": "spectrum_dispatch",
+      "safe_capacity_kw": 80,
+      "sample_energy": 14256,
+      "simd_lanes": 4,
+      "thd_milli": 5
+    },
+    "compute_kind": "spectrum_dispatch",
+    "dispatch_mode": "carrier dispatch",
+    "forecast_mode": "carrier forecast"
+  },
+  "19": {
+    "compute_args": {
+      "battery_kwh": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "data": [
+        [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        null,
+        [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ]
+      ],
+      "feeder_capacity_kw": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "parity0": [
+        40,
+        40,
+        16,
+        16,
+        24,
+        24,
+        0,
+        0
+      ],
+      "parity1": [
+        7,
+        8,
+        237,
+        226,
+        203,
+        196,
+        217,
+        214
+      ],
+      "solar_kw": [
+        2,
+        3,
+        1,
+        0
+      ]
+    },
+    "compute_expect": {
+      "checksum": 12070,
+      "mode": "radio_erasure",
+      "peak_grid_kw": 122,
+      "recovered_shards": 1,
+      "total_grid_kwh": 850,
+      "unserved_kwh": 0
+    },
+    "compute_kind": "radio_erasure",
+    "dispatch_mode": "bulletin dispatch",
+    "forecast_mode": "bulletin forecast"
+  },
+  "2": {
+    "dispatch_mode": "battery balance",
+    "forecast_mode": "storage forecast"
+  },
+  "20": {
+    "compute_args": {
+      "loads_kw": [
+        22,
+        18,
+        35
+      ],
+      "new_members": [
+        2,
+        3,
+        4
+      ],
+      "old_members": [
+        1,
+        2,
+        3
+      ],
+      "reports": [
+        {
+          "clock": [
+            1,
+            0,
+            0
+          ],
+          "epoch": 4,
+          "feeder": "hospital",
+          "node": 1,
+          "state": "open",
+          "weight": 2
+        },
+        {
+          "clock": [
+            1,
+            1,
+            0
+          ],
+          "epoch": 5,
+          "feeder": "hospital",
+          "node": 2,
+          "state": "open",
+          "weight": 2
+        },
+        {
+          "clock": [
+            1,
+            1,
+            1
+          ],
+          "epoch": 6,
+          "feeder": "hospital",
+          "node": 3,
+          "state": "open",
+          "weight": 2
+        },
+        {
+          "clock": [
+            0,
+            1,
+            0
+          ],
+          "epoch": 3,
+          "feeder": "south",
+          "node": 4,
+          "state": "closed",
+          "weight": 1
+        }
+      ],
+      "reserve_kw": 50
+    },
+    "compute_expect": {
+      "mode": "outage_consensus",
+      "new_votes": [
+        0,
+        0,
+        2
+      ],
+      "old_votes": [
+        0,
+        0,
+        3
+      ],
+      "open_votes": [
+        0,
+        0,
+        3
+      ],
+      "served_kw": 40,
+      "shed_kw": 35
+    },
+    "compute_kind": "outage_consensus",
+    "dispatch_mode": "quorum dispatch",
+    "forecast_mode": "quorum forecast"
+  },
+  "21": {
+    "compute_args": {
+      "critical_kw": [
+        5,
+        8,
+        10,
+        12,
+        15,
+        20
+      ],
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "generation_kw": [
+        8,
+        12,
+        15,
+        20,
+        25,
+        30
+      ],
+      "horizon_steps": 4,
+      "initial_energy_kwh": 20,
+      "startup_kwh": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "compute_expect": {
+      "energized_mask": 23,
+      "generation_kw": 60,
+      "mode": "black_start",
+      "served_critical_kw": 38,
+      "start_order": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    "compute_kind": "black_start",
+    "dispatch_mode": "black-start dispatch",
+    "extra_compute": [
+      {
+        "args": {},
+        "kind": "ecdsa_bias_log",
+        "mode": "ecdsa_bias_log",
+        "required_objects": [
+          "ecdsa"
+        ]
+      },
+      {
+        "args": {},
+        "kind": "rsa_fault_log",
+        "mode": "rsa_fault_log",
+        "required_objects": [
+          "rsa"
+        ]
+      },
+      {
+        "args": {},
+        "kind": "fri_parameters",
+        "mode": "fri_parameters",
+        "required_objects": [
+          "fri"
+        ]
+      }
+    ],
+    "forecast_mode": "black-start forecast"
+  },
+  "3": {
+    "compute_args": {
+      "links": [
+        {
+          "capacity": 5,
+          "cost": 2,
+          "from": 0,
+          "to": 1
+        },
+        {
+          "capacity": 5,
+          "cost": 2,
+          "from": 1,
+          "to": 3
+        },
+        {
+          "capacity": 5,
+          "cost": 3,
+          "from": 0,
+          "to": 2
+        },
+        {
+          "capacity": 5,
+          "cost": 3,
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "required": 7,
+      "sink": 3,
+      "source": 0
+    },
+    "compute_expect": {
+      "cost": 32,
+      "delivered": 7,
+      "feasible": true
+    },
+    "compute_kind": "route",
+    "dispatch_mode": "graph dispatch",
+    "forecast_mode": "graph forecast"
+  },
+  "4": {
+    "compute_args": {
+      "battery_capacity": 4,
+      "charge_rate": 4,
+      "demand": [
+        10,
+        10,
+        10
+      ],
+      "discharge_rate": 4,
+      "initial_charge": 0,
+      "price": [
+        1,
+        10,
+        1
+      ],
+      "solar": [
+        0,
+        0,
+        0
+      ]
+    },
+    "compute_expect": {
+      "actions": [
+        4,
+        -4,
+        0
+      ],
+      "final_charge": 0,
+      "total_cost": 84
+    },
+    "compute_kind": "schedule",
+    "dispatch_mode": "tariff dispatch",
+    "forecast_mode": "tariff forecast"
+  },
+  "5": {
+    "compute_args": {
+      "fundamental_bin": 2,
+      "sample_rate_hz": 800,
+      "samples": [
+        0,
+        100,
+        0,
+        -100,
+        0,
+        100,
+        0,
+        -100
+      ]
+    },
+    "compute_expect": {
+      "dominant_bin": 2,
+      "fundamental_milli": 100000,
+      "rms_milli": 70711,
+      "thd_milli": 0
+    },
+    "compute_kind": "harmonics",
+    "dispatch_mode": "harmonic dispatch",
+    "forecast_mode": "harmonic forecast"
+  },
+  "6": {
+    "compute_args": {
+      "battery_kwh": 10,
+      "capacity_kw": 100,
+      "jobs": [
+        {
+          "deadline": 2,
+          "demand_kw": 20,
+          "depends": [],
+          "duration": 1,
+          "id": "A",
+          "priority": 2
+        },
+        {
+          "deadline": 3,
+          "demand_kw": 30,
+          "depends": [
+            "A"
+          ],
+          "duration": 1,
+          "id": "B",
+          "priority": 3
+        },
+        {
+          "deadline": 4,
+          "demand_kw": 15,
+          "depends": [],
+          "duration": 2,
+          "id": "C",
+          "priority": 1
+        }
+      ],
+      "slots": 4,
+      "solar_kw": 10
+    },
+    "compute_expect": {
+      "mode": "dependency scheduler",
+      "peak_grid_kw": 35,
+      "reserve_kw": 65,
+      "unscheduled": 0
+    },
+    "compute_kind": "schedule",
+    "dispatch_mode": "dag schedule dispatch",
+    "forecast_mode": "dag schedule forecast"
+  },
+  "7": {
+    "compute_args": {
+      "ambient_c": 25,
+      "capacity_kw": 100,
+      "conductivity_pct": 20,
+      "cooling_pct": 10,
+      "height": 3,
+      "loads_kw": [
+        10,
+        10,
+        10,
+        10,
+        70,
+        10,
+        10,
+        10,
+        10
+      ],
+      "steps": 2,
+      "width": 3
+    },
+    "compute_expect": {
+      "hotspot_index": 4,
+      "mode": "thermal fault mesh",
+      "peak_temp_deci_c": 577,
+      "thermal_margin_deci_c": 273
+    },
+    "compute_kind": "thermal_mesh",
+    "dispatch_mode": "thermal dispatch",
+    "forecast_mode": "thermal forecast"
+  },
+  "8": {
+    "compute_args": {
+      "battery_kwh": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "capacities_kw": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "demand_rise_kw": 0,
+      "loads_kw": [
+        20,
+        30,
+        40,
+        50
+      ],
+      "solar_kw": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "steps": 1
+    },
+    "compute_expect": {
+      "min_reserve_kw": 55,
+      "mode": "simd feeder optimizer",
+      "peak_grid_kw": [
+        15,
+        25,
+        35,
+        45
+      ],
+      "thermal_index": 40
+    },
+    "compute_kind": "vector_dispatch",
+    "dispatch_mode": "simd dispatch",
+    "forecast_mode": "simd forecast"
+  },
+  "9": {
+    "compute_args": {
+      "demand_kw": [
+        25,
+        30,
+        20,
+        18,
+        15
+      ],
+      "solar_kw": [
+        5,
+        7,
+        4,
+        2,
+        1
+      ]
+    },
+    "compute_expect": {
+      "max_line_kw": 52,
+      "mode": "dc_flow_plan",
+      "overload_kw": 0,
+      "switch_mask": 0
+    },
+    "compute_kind": "dc_flow_plan",
+    "dispatch_mode": "droop flow c++",
+    "forecast_mode": "droop forecast"
+  }
+}

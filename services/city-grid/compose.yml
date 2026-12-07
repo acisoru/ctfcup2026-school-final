@@ -1,0 +1,29 @@
+services:
+  city:
+    build: .
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./runtime-data:/data
+      - ${CITY_SUPPORT_SPOOL_DIR:-./runtime-support-spool}:/run/city-support:rw
+    environment:
+      CITY_TEAM: ${CITY_TEAM:-Team installation}
+      CITY_SKIPPER_URL: ${CITY_SKIPPER_URL:-}
+      CITY_SUPPORT_SPOOL: /run/city-support
+    group_add:
+      - ${CITY_SUPPORT_GID:-10001}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=16777216,mode=1777
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/api/v1/status', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    pids_limit: 128
+    mem_limit: 384m
+    cpus: 1.0

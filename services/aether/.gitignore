@@ -1,0 +1,33 @@
+# Build artifacts
+_build/
+apps/*/_build/
+bad_diag.beam
+debug_*.beam
+test_paths.beam
+validator/target/
+_checkouts/
+erl_crash.dump
+*.beam
+*.plt
+*.swo
+*.swp
+*.ez
+
+# Generated runtime data (Mnesia and releases)
+data/certs/
+data/mnesia/
+data/releases/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs
+log/
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

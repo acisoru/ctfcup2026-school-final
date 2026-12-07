@@ -1,0 +1,24 @@
+[Unit]
+Description=Radio dispatch API (radio-api)
+After=radiocored.service pgclerk.service
+Requires=radiocored.service
+Wants=pgclerk.service
+
+[Service]
+User=radio
+Group=radio
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/radio /var/spool/radio/inbox /run/radio
+RestrictAddressFamilies=AF_UNIX AF_INET
+EnvironmentFile=/etc/radio/radio.env
+ExecStart=/opt/radio/bin/radio-api
+Restart=always
+RestartSec=3
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

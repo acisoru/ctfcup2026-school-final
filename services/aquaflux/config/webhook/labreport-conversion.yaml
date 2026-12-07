@@ -1,0 +1,8 @@
+spec:
+  conversion:
+    strategy: Webhook
+    webhook:
+      conversionReviewVersions: [v1]
+      clientConfig:
+        url: "${CONVERSION_ORIGIN}/convert-reports"
+        caBundle: "${CONVERSION_CA_BASE64}"

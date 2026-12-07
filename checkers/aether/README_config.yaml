@@ -1,0 +1,8 @@
+tasks:
+  - name: aether
+    checker: aether/checker.py
+    checker_timeout: 60
+    puts: 1
+    gets: 1
+    places: 1
+    checker_type: pfr

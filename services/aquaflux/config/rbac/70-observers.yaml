@@ -1,0 +1,39 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: aquaflux-observer-discovery
+rules:
+- nonResourceURLs: [/api, /api/v1, /apis, /apis/water.aquaflux.ctf, /apis/water.aquaflux.ctf/v1, /apis/water.aquaflux.ctf/v1beta1]
+  verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: aquaflux-observer-discovery
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: aquaflux-observer-discovery}
+subjects:
+- {apiGroup: rbac.authorization.k8s.io, kind: Group, name: 'system:authenticated'}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: aquaflux-observer-public-source
+  labels:
+    rbac.authorization.k8s.io/aggregate-to-aquaflux-observer: 'true'
+    water.aquaflux.ctf/trusted-origin: bootstrap
+rules:
+- apiGroups: [water.aquaflux.ctf]
+  resources: [planttelemetries]
+  verbs: [get, list, watch]
+- apiGroups: ['', events.k8s.io]
+  resources: [events]
+  verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: aquaflux-observer-public
+aggregationRule:
+  clusterRoleSelectors:
+  - matchLabels:
+      rbac.authorization.k8s.io/aggregate-to-aquaflux-observer: 'true'

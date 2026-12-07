@@ -1,0 +1,20 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: aquaflux-tenant-management
+rules:
+- apiGroups: [water.aquaflux.ctf]
+  resources: [watersamples, labreports, accessprofiles, reportexports]
+  verbs: [get, list, watch, create, update, patch, delete]
+- apiGroups: ['', events.k8s.io]
+  resources: [events]
+  verbs: [list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: aquaflux-tenant-acknowledge
+rules:
+- apiGroups: [water.aquaflux.ctf]
+  resources: [labreports/status]
+  verbs: [patch]

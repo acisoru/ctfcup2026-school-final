@@ -1,0 +1,117 @@
+apiVersion: v1
+kind: List
+items:
+  - apiVersion: admissionregistration.k8s.io/v1
+    kind: ValidatingAdmissionPolicy
+    metadata:
+      name: '{{PolicyName}}'
+    spec:
+      failurePolicy: Fail
+      matchConstraints:
+        matchPolicy: Equivalent
+        namespaceSelector: {}
+        objectSelector: {}
+        resourceRules:
+          - apiGroups: [rbac.authorization.k8s.io]
+            apiVersions: [v1]
+            operations: [CREATE]
+            resources: [clusterrolebindings]
+            scope: Cluster
+      matchConditions:
+        - name: enrollment-writer
+          expression: >-
+            request.userInfo.username == 'aquaflux-enrollment' || object.metadata.name == '{{ProbeName}}'
+      variables:
+        - name: subject
+          expression: object.subjects[0]
+        - name: owner
+          expression: object.metadata.ownerReferences[0]
+        - name: writerRole
+          expression: >-
+            object.roleRef.apiGroup == 'rbac.authorization.k8s.io' &&
+            object.roleRef.kind == 'ClusterRole' &&
+            object.roleRef.name == '{{PolicyWriter}}'
+        - name: acknowledgeRole
+          expression: >-
+            object.roleRef.apiGroup == 'rbac.authorization.k8s.io' &&
+            object.roleRef.kind == 'ClusterRole' &&
+            object.roleRef.name == 'aquaflux-tenant-acknowledge'
+        - name: observerRole
+          expression: >-
+            object.roleRef.apiGroup == 'rbac.authorization.k8s.io' &&
+            object.roleRef.kind == 'ClusterRole' &&
+            object.roleRef.name == 'aquaflux-observer-public'
+        - name: tenantSubject
+          expression: >-
+            size(object.subjects) == 1 &&
+            ((variables.subject.kind == 'ServiceAccount' &&
+            variables.subject.name == '{{PolicyAccount}}' &&
+            variables.subject.namespace.matches('^tenant-[0-9a-f]{32}$')) ||
+            (variables.acknowledgeRole && variables.subject.kind == 'User' &&
+            variables.subject.name.matches('^operator-[0-9a-f]{32}$')))
+        - name: bindingMetadata
+          expression: >-
+            (!has(object.metadata.finalizers) || size(object.metadata.finalizers) == 0) &&
+            ((variables.writerRole && variables.tenantSubject &&
+            variables.subject.kind == 'ServiceAccount' &&
+            object.metadata.name == '{{PolicyWriter}}-' + variables.subject.namespace) ||
+            (variables.acknowledgeRole && variables.subject.kind == 'User' &&
+            object.metadata.name == 'aquaflux-tenant-acknowledge-' + variables.subject.name))
+        - name: namespaceOwner
+          expression: >-
+            variables.writerRole && variables.tenantSubject &&
+            variables.subject.kind == 'ServiceAccount' &&
+            has(object.metadata.ownerReferences) &&
+            size(object.metadata.ownerReferences) == 1 &&
+            variables.owner.apiVersion == 'v1' &&
+            variables.owner.kind == 'Namespace' &&
+            variables.owner.name == variables.subject.namespace &&
+            variables.owner.uid.matches('^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$') &&
+            !has(variables.owner.controller) &&
+            !has(variables.owner.blockOwnerDeletion)
+        - name: operatorOwner
+          expression: >-
+            variables.subject.kind == 'User' &&
+            (!has(object.metadata.finalizers) || size(object.metadata.finalizers) == 0) &&
+            has(object.metadata.ownerReferences) &&
+            size(object.metadata.ownerReferences) == 1 &&
+            variables.owner.apiVersion == 'water.aquaflux.ctf/v1' &&
+            variables.owner.kind == 'Operator' &&
+            variables.owner.name == variables.subject.name &&
+            variables.owner.uid.matches('^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$') &&
+            !has(variables.owner.controller) &&
+            !has(variables.owner.blockOwnerDeletion)
+        - name: observerSubject
+          expression: >-
+            size(object.subjects) == 1 &&
+            variables.subject.kind == 'User' &&
+            variables.subject.name.matches('^operator-[0-9a-f]{32}$') &&
+            object.metadata.name == variables.subject.name
+      validations:
+        - expression: >-
+            (variables.writerRole && variables.tenantSubject &&
+            variables.bindingMetadata && variables.namespaceOwner) ||
+            (variables.acknowledgeRole && variables.subject.kind == 'User' &&
+            variables.bindingMetadata && variables.operatorOwner) ||
+            (variables.observerRole && variables.observerSubject && variables.operatorOwner)
+          message: '{{Message}}'
+          reason: Forbidden
+  - apiVersion: admissionregistration.k8s.io/v1
+    kind: ValidatingAdmissionPolicyBinding
+    metadata:
+      name: '{{PolicyName}}'
+    spec:
+      policyName: '{{PolicyName}}'
+      validationActions: [Deny]
+  - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      name: '{{ProbeName}}'
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: '{{PolicyWriter}}'
+    subjects:
+      - apiGroup: rbac.authorization.k8s.io
+        kind: User
+        name: aquaflux-bootstrap-probe

@@ -1,0 +1,42 @@
+# build artifacts
+services/medium_service_1/radiocored/radiocored
+services/medium_service_1/radio-api/target/
+services/medium_service_1/txmon/*.ko
+services/medium_service_1/txmon/*.o
+services/medium_service_1/txmon/*.mod
+services/medium_service_1/txmon/.*.cmd
+services/medium_service_1/txmon/Module.symvers
+services/medium_service_1/txmon/modules.order
+services/medium_service_1/txmon/poc
+services/medium_service_1/pgclerk/*.o
+services/medium_service_1/pgclerk/*.so
+services/medium_service_1/pgclerk/*.bc
+checkers/medium_service_1_checker/checker
+services/medium_service_1/supportagi
+services/medium_service_1/secrets.env
+services/medium_service_1/shared-aead-key.env
+services/medium_service_1/pgfork/pin_gen.h
+services/medium_service_1/dist/
+services/medium_service_1/deploy/sounds/
+services/medium_service_1/dist-vendor/
+
+# Python
+__pycache__/
+*.pyc
+# Rust
+target/
+target-patched/
+# Go
+*.test
+.worktrees/
+docs/
+.superpowers
+# OS
+.DS_Store
+# Build output
+output/
+# Secrets (never commit)
+secrets.env
+build.env
+pgfork/pin_gen.h
+dist/

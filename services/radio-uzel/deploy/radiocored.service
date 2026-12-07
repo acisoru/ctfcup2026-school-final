@@ -1,0 +1,27 @@
+[Unit]
+Description=Radio broadcast core (radiocored)
+After=txmon.service
+Requires=txmon.service
+
+[Service]
+User=radio
+Group=radio
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/radio /var/spool/radio/inbox /run/radio
+RestrictAddressFamilies=AF_UNIX
+SystemCallFilter=~@cpu-emulation @debug @mount @obsolete @privileged @resources
+SystemCallFilter=~@keyring @module @raw-io
+SystemCallFilter=~socketpair connect ptrace setns unshare memfd_create userfaultfd perf_event_open bpf io_uring_setup keyctl
+MemoryMax=384M
+LimitCORE=0
+ExecStart=/opt/radio/bin/radiocored
+Restart=on-failure
+RestartSec=2
+WatchdogSec=30
+
+[Install]
+WantedBy=multi-user.target

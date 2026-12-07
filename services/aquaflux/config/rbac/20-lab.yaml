@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: aquaflux-lab
+rules:
+- apiGroups: [water.aquaflux.ctf]
+  resources: [labreports]
+  verbs: [get, list]
+- apiGroups: [water.aquaflux.ctf]
+  resources: [watersamples]
+  verbs: [get]
+- apiGroups: [water.aquaflux.ctf]
+  resources: [labreports/status, watersamples/status]
+  verbs: [update]
+- apiGroups: [events.k8s.io]
+  resources: [events]
+  verbs: [create]

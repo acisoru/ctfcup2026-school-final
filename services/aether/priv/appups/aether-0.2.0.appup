@@ -1,0 +1,13 @@
+{"0.2.0",
+ [{"0.1.0", [
+     {apply, {aether_upgrade, require_suspended_cells, []}},
+     {load_module, aether_cell, soft_purge, soft_purge, []},
+     {apply, {aether_upgrade, open_window, []}},
+     {apply, {aether_upgrade, migrate_cells, []}}
+ ]}],
+ [{"0.1.0", [
+     {apply, {aether_upgrade, require_suspended_cells, []}},
+     {load_module, aether_cell, soft_purge, soft_purge, []},
+     {apply, {aether_upgrade, migrate_cells, []}}
+ ]}]
+}.

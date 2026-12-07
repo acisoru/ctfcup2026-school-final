@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <title>City Grid</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M16 3l11.3 6.5v13L16 29 4.7 22.5v-13z' fill='%237fae80'/%3E%3Cpath d='M13 9h6v13h-6z' fill='%23a5607c'/%3E%3Cpath d='M16 22v6M9 18l-4 2M23 18l4 2' stroke='%2338e8ff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app" class="app" data-link="connecting">
+      <canvas
+        id="scene"
+        class="scene"
+        role="img"
+        aria-label="3D model of the City Grid electrical installation from the lower-left structure of the reference image"
+      ></canvas>
+
+      <p id="scene-fallback" class="scene-fallback" hidden>
+        3D view unavailable — this browser could not start WebGL. Telemetry is still live in the panels.
+      </p>
+
+      <section id="status-panel" class="panel panel--status" aria-label="Service status">
+        <header class="panel__head">
+          <div class="brand">
+            <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 2.5l11.7 6.75v13.5L16 29.5 4.3 22.75V9.25z" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <path d="M13 10h6v12h-6z" fill="currentColor" />
+              <path d="M16 22v7M10 17l-5.2 3M22 17l5.2 3" fill="none" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+            <div class="brand__text">
+              <h1 class="brand__name" id="st-service">City Grid</h1>
+              <p class="brand__team" id="st-team">Waiting for telemetry</p>
+            </div>
+          </div>
+          <div class="head-tools">
+            <div class="link" id="st-link" role="status">
+              <span class="link__dot" aria-hidden="true"></span>
+              <span class="link__text" id="st-link-text">Connecting</span>
+            </div>
+            <button class="icon-btn" id="reset-view" type="button" title="Reset view (R)" aria-label="Reset view">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="gen">
+          <div class="gen__read">
+            <span class="label">Generation</span>
+            <span class="gen__value"><b id="st-gen">--</b><i>/ 21</i></span>
+          </div>
+          <div class="gen__track" id="st-gen-track" aria-hidden="true"></div>
+        </div>
+
+        <dl class="stats">
+          <div class="stat">
+            <dt class="label">Round</dt>
+            <dd id="st-round">—</dd>
+          </div>
+          <div class="stat">
+            <dt class="label">Records</dt>
+            <dd id="st-records">—</dd>
+          </div>
+          <div class="stat">
+            <dt class="label">Load kW</dt>
+            <dd id="st-load">—</dd>
+          </div>
+          <div class="stat stat--more">
+            <dt class="label">Firmware</dt>
+            <dd id="st-firmware">—</dd>
+          </div>
+          <div class="stat stat--more">
+            <dt class="label">Generation window</dt>
+            <dd>
+              <span id="st-window">—</span>
+              <span class="meter" aria-hidden="true"><span class="meter__fill" id="st-window-bar"></span></span>
+            </dd>
+          </div>
+          <div class="stat stat--more">
+            <dt class="label">Firmware SHA-256</dt>
+            <dd class="hash" id="st-sha">—</dd>
+          </div>
+        </dl>
+
+        <p class="panel__note" id="st-note" role="status"></p>
+
+        <button class="panel__toggle" id="st-toggle" type="button" aria-expanded="false" aria-controls="status-panel">
+          Details
+        </button>
+      </section>
+
+      <section id="inspector" class="panel panel--inspector" aria-label="Service components"></section>
+
+      <div id="gen-banner" class="banner" role="status" aria-live="polite" hidden>
+        <span class="label">Firmware generation</span>
+        <strong class="banner__num"><span id="banner-from">01</span><i aria-hidden="true">▸</i><span id="banner-to">02</span></strong>
+        <span class="banner__name" id="banner-name"></span>
+      </div>
+
+      <p class="hint" id="hint">Drag to orbit · Scroll to zoom · Select a component</p>
+    </div>
+
+    <noscript>
+      <p class="noscript">City Grid needs JavaScript to draw the city and read /api/v1/status.</p>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

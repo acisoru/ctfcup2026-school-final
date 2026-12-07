@@ -1,0 +1,1 @@
+KERNEL=="txmon", MODE="0660", GROUP="radio"

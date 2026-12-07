@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: aquaflux-export, namespace: aquaflux-system}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: aquaflux-export-worker}
+rules:
+- apiGroups: [water.aquaflux.ctf]
+  resources: [reportexports]
+  verbs: [get, list]
+- apiGroups: [water.aquaflux.ctf]
+  resources: [operators, labreports]
+  verbs: [get]
+- apiGroups: [water.aquaflux.ctf]
+  resources: [reportexports/status]
+  verbs: [update]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: aquaflux-export-worker}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: aquaflux-export-worker}
+subjects:
+- {kind: ServiceAccount, name: aquaflux-export, namespace: aquaflux-system}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: aquaflux-export-review}
+rules:
+- apiGroups: [authorization.k8s.io]
+  resources: [subjectaccessreviews]
+  verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: aquaflux-export-review}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: aquaflux-export-review}
+subjects:
+- {kind: ServiceAccount, name: aquaflux-export, namespace: aquaflux-system}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: aquaflux-export, namespace: aquaflux-system}
+rules:
+- apiGroups: [water.aquaflux.ctf]
+  resources: [exportpermits]
+  verbs: [get, list, create, delete]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: aquaflux-export, namespace: aquaflux-system}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: aquaflux-export}
+subjects:
+- {kind: ServiceAccount, name: aquaflux-export, namespace: aquaflux-system}
+- {kind: ServiceAccount, name: aquaflux-admission, namespace: aquaflux-system}

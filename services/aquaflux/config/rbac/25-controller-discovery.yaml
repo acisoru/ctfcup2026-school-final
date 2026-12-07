@@ -1,0 +1,57 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: aquaflux-lab-controller, namespace: aquaflux-system}
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: aquaflux-policy-controller, namespace: aquaflux-system}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: aquaflux-controller-discovery, namespace: aquaflux-enrollment}
+rules:
+- apiGroups: [water.aquaflux.ctf]
+  resources: [registrations]
+  verbs: [list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: aquaflux-controller-discovery, namespace: aquaflux-enrollment}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: aquaflux-controller-discovery}
+subjects:
+- {kind: ServiceAccount, name: aquaflux-lab-controller, namespace: aquaflux-system}
+- {kind: ServiceAccount, name: aquaflux-policy-controller, namespace: aquaflux-system}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: aquaflux-lab-controller}
+rules:
+- apiGroups: ['']
+  resources: [serviceaccounts/token]
+  resourceNames: [aquaflux-lab]
+  verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: aquaflux-lab-controller}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: aquaflux-lab-controller}
+subjects:
+- {kind: ServiceAccount, name: aquaflux-lab-controller, namespace: aquaflux-system}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: aquaflux-policy-controller}
+rules:
+- apiGroups: ['']
+  resources: [serviceaccounts/token]
+  resourceNames: [aquaflux-policy]
+  verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: aquaflux-policy-controller}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: aquaflux-policy-controller}
+subjects:
+- {kind: ServiceAccount, name: aquaflux-policy-controller, namespace: aquaflux-system}

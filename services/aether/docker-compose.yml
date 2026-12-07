@@ -1,0 +1,15 @@
+services:
+  aether:
+    build: .
+    image: aether
+    restart: unless-stopped
+    ports:
+      - "6769:6769/tcp"
+    volumes:
+      - aether-data:/data
+    security_opt:
+      - seccomp=unconfined
+      - systempaths=unconfined
+
+volumes:
+  aether-data:

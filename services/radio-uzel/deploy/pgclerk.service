@@ -1,0 +1,19 @@
+[Unit]
+Description=Clerk office database (pg-clerk)
+After=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=postgres
+Group=postgres
+ExecStart=/bin/sh -c 'pg_ctlcluster @PG_VERSION@ radio start || true; pg_isready -q -p @PG_PORT@'
+ExecStop=/bin/sh -c 'pg_ctlcluster @PG_VERSION@ radio stop || true'
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/postgresql /var/log/postgresql /var/run/postgresql
+RestrictAddressFamilies=AF_UNIX AF_INET
+
+[Install]
+WantedBy=multi-user.target

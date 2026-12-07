@@ -1,0 +1,5 @@
+**/_build/
+data/
+**/target
+*.beam
+**/erl_crash.dump

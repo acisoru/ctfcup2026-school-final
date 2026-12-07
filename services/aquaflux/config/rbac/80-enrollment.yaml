@@ -1,0 +1,64 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: aquaflux-registration-client
+  namespace: aquaflux-enrollment
+rules:
+- apiGroups: [water.aquaflux.ctf]
+  resources: [registrations]
+  verbs: [create, get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: aquaflux-enrollment
+  namespace: aquaflux-enrollment
+rules:
+- apiGroups: [water.aquaflux.ctf]
+  resources: [registrations]
+  verbs: [get, list]
+- apiGroups: [water.aquaflux.ctf]
+  resources: [registrations/status]
+  verbs: [update]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: aquaflux-enrollment
+  namespace: aquaflux-enrollment
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: aquaflux-enrollment}
+subjects:
+- {apiGroup: rbac.authorization.k8s.io, kind: User, name: aquaflux-enrollment}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: aquaflux-enrollment
+rules:
+- apiGroups: ['']
+  resources: [namespaces, serviceaccounts]
+  verbs: [create, get]
+- apiGroups: [water.aquaflux.ctf]
+  resources: [operators]
+  verbs: [create, get]
+- apiGroups: [rbac.authorization.k8s.io]
+  resources: [rolebindings]
+  verbs: [create, get]
+- apiGroups: [rbac.authorization.k8s.io]
+  resources: [clusterrolebindings]
+  verbs: [create, get]
+- apiGroups: [rbac.authorization.k8s.io]
+  resources: [clusterroles]
+  verbs: [bind]
+  resourceNames: [aquaflux-tenant-management, aquaflux-tenant-acknowledge, aquaflux-observer-public, aquaflux-lab, aquaflux-policy, aquaflux-profile-writer]
+- apiGroups: [authorization.k8s.io]
+  resources: [subjectaccessreviews]
+  verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: aquaflux-enrollment
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: aquaflux-enrollment}
+subjects:
+- {apiGroup: rbac.authorization.k8s.io, kind: User, name: aquaflux-enrollment}
